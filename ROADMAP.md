@@ -13,6 +13,7 @@
 
 ## Next Operational Tasks
 
+- **Blocked (PAUSE admins):** userid `LCHAIN` request mailed 2026-12-12; Proton has maintainer-only registration notices (not applicant credentials yet). Upload waits for PAUSE approval + password email, then set `PAUSE_USERNAME`/`PAUSE_PASSWORD` and run **Publish CPAN**.
 - Set repo secrets `PAUSE_USERNAME` + `PAUSE_PASSWORD`, then run **Publish CPAN** (or cut a GitHub release) so `LicenseChain::SDK` appears on MetaCPAN.
 - Re-run conformance checks after Core API verify/JWKS contract updates.
 - Keep docs and examples synchronized with https://docs.licensechain.app/en/sdk.
