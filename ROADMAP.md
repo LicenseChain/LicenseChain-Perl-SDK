@@ -6,19 +6,17 @@
 - Maintain `verify_with_details` and JWT/JWKS helper compatibility.
 - Preserve interoperability on the documented Perl 5.36+ baseline.
 
+## Status (2026-12-12)
+
+- Dist packaging for CPAN: `MANIFEST`, POD `NAME`/`ABSTRACT`, MIT license meta aligned with `LICENSE`.
+- `publish-cpan.yml` added (release + `workflow_dispatch`) using PAUSE secrets → MetaCPAN index.
+
 ## Next Operational Tasks
 
+- Set repo secrets `PAUSE_USERNAME` + `PAUSE_PASSWORD`, then run **Publish CPAN** (or cut a GitHub release) so `LicenseChain::SDK` appears on MetaCPAN.
 - Re-run conformance checks after Core API verify/JWKS contract updates.
 - Keep docs and examples synchronized with https://docs.licensechain.app/en/sdk.
-- Record release-impacting changes in `CHANGELOG.md`; develop experiments on `dev`, release from `main`.
-
-
-## Active Milestone (2026-10-16)
-
-- **Conformance re-run**: workspace `sdk-conformance` validate reports `errors=0` (remaining WARN = optional README PATCH license lifecycle aliases; DELETE/update paths cover revoke).
-- **Docs sync**: README points at `https://docs.licensechain.app/en/sdk`; default API base documented as `https://api.licensechain.app/v1`.
-- **Branch opsec**: land experiments on `dev`; promote to `main` only for release-ready changes.
 
 ## Ecosystem Notes
 
-- MetaCPAN/PAUSE publishing remains a manual maintainer step when releasing.
+- Intended CPAN dist name: `LicenseChain-SDK` (module `LicenseChain::SDK`).

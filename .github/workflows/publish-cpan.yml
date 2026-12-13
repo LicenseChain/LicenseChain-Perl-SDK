@@ -1,0 +1,44 @@
+name: Publish CPAN
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Perl
+        uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: "5.40"
+
+      - name: Install build + upload tools
+        run: |
+          cpanm --quiet --notest ExtUtils::MakeMaker CPAN::Uploader
+
+      - name: Build dist
+        run: |
+          perl Makefile.PL
+          make dist
+          ls -la LicenseChain-SDK-*.tar.gz
+
+      - name: Upload to PAUSE / MetaCPAN
+        env:
+          PAUSE_USERNAME: ${{ secrets.PAUSE_USERNAME }}
+          PAUSE_PASSWORD: ${{ secrets.PAUSE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${PAUSE_USERNAME:-}" ] || [ -z "${PAUSE_PASSWORD:-}" ]; then
+            echo "PAUSE_USERNAME / PAUSE_PASSWORD secrets are required for MetaCPAN upload." >&2
+            exit 1
+          fi
+          printf '%s\n' "user ${PAUSE_USERNAME}" "password ${PAUSE_PASSWORD}" > "$HOME/.pause"
+          chmod 600 "$HOME/.pause"
+          cpan-upload -v LicenseChain-SDK-*.tar.gz
