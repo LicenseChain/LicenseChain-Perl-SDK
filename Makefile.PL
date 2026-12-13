@@ -8,7 +8,7 @@ WriteMakefile(
     VERSION_FROM        => 'lib/LicenseChain/SDK.pm',
     ABSTRACT_FROM       => 'lib/LicenseChain/SDK.pm',
     AUTHOR              => 'LicenseChain Team <support@licensechain.app>',
-    LICENSE             => 'Elastic-2.0',
+    LICENSE             => 'mit',
     MIN_PERL_VERSION    => '5.036',
     PREREQ_PM => {
         'Carp'                    => 0,
@@ -47,6 +47,7 @@ WriteMakefile(
     },
     META_MERGE => {
         'meta-spec' => { version => 2 },
+        license => [ 'MIT' ],
         resources => {
             repository => {
                 type => 'git',

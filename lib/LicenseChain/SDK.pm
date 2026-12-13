@@ -1,5 +1,15 @@
 package LicenseChain::SDK;
 
+=head1 NAME
+
+LicenseChain::SDK - Official Perl client for the LicenseChain license API
+
+=head1 ABSTRACT
+
+Official Perl SDK for LicenseChain license management and validation against https://api.licensechain.app/v1.
+
+=cut
+
 use strict;
 use warnings;
 use Exporter 'import';
