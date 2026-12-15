@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Perl](https://img.shields.io/badge/Perl-5.36+-blue.svg)](https://www.perl.org/)
-[![CPAN](https://img.shields.io/badge/CPAN-not%20published-lightgrey.svg)](https://github.com/LicenseChain/LicenseChain-Perl-SDK)
+[![CPAN](https://img.shields.io/badge/CPAN-LicenseChain--SDK-blue.svg)](https://metacpan.org/dist/LicenseChain-SDK)
 [![CI](https://github.com/LicenseChain/LicenseChain-Perl-SDK/actions/workflows/ci.yml/badge.svg)](https://github.com/LicenseChain/LicenseChain-Perl-SDK/actions/workflows/ci.yml)
 
 Official Perl SDK for LicenseChain - Secure license management for Perl applications.
@@ -20,12 +20,19 @@ Official Perl SDK for LicenseChain - Secure license management for Perl applicat
 
 ## 📦 Installation
 
-Intended distribution is CPAN (dist `LicenseChain-SDK`, module `LicenseChain::SDK`) once a PAUSE upload succeeds; the GitHub Packages sidebar stays empty by design (not used).
+Published on CPAN / MetaCPAN as dist [`LicenseChain-SDK`](https://metacpan.org/dist/LicenseChain-SDK) (module [`LicenseChain::SDK`](https://metacpan.org/pod/LicenseChain%3A%3ASDK)) **1.0.2**. The GitHub Packages sidebar stays empty by design (not used).
 
-### Method 1: From GitHub (current)
+### Method 1: CPAN (recommended)
 
 ```bash
-# Install directly with cpanm
+cpanm LicenseChain::SDK
+# or
+cpan LicenseChain::SDK
+```
+
+### Method 2: From GitHub
+
+```bash
 cpanm https://github.com/LicenseChain/LicenseChain-Perl-SDK.git
 
 # Or clone and install locally
@@ -38,22 +45,13 @@ make test
 make install
 ```
 
-### Method 2: Local prefix install
+### Method 3: Local prefix install
 
 ```bash
 perl Makefile.PL PREFIX=~/perl5
 make
 make test
 make install
-```
-
-### Method 3: CPAN (after first publish)
-
-```bash
-# Dist name on CPAN: LicenseChain-SDK
-# Module name: LicenseChain::SDK
-cpan LicenseChain::SDK
-cpanm LicenseChain::SDK
 ```
 
 ## 🚀 Quick Start
