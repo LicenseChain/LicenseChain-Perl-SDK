@@ -6,18 +6,18 @@
 - Maintain `verify_with_details` and JWT/JWKS helper compatibility.
 - Preserve interoperability on the documented Perl 5.36+ baseline.
 
-## Status (2026-12-12)
+## Status (2026-12-15)
 
 - Dist packaging for CPAN: `MANIFEST`, POD `NAME`/`ABSTRACT`, MIT license meta aligned with `LICENSE`.
 - `publish-cpan.yml` added (release + `workflow_dispatch`) using PAUSE secrets → MetaCPAN index.
+- **Done 2026-12-15:** PAUSE userid `LCHAIN` approved; uploaded `LicenseChain-SDK-1.0.2.tar.gz` (indexed on PAUSE); live on `www.cpan.org/authors/id/L/LC/LCHAIN/`; MetaCPAN release **[LicenseChain-SDK-1.0.2](https://metacpan.org/release/LCHAIN/LicenseChain-SDK-1.0.2)** + author **[LCHAIN](https://metacpan.org/author/LCHAIN)**; repo secrets `PAUSE_USERNAME` / `PAUSE_PASSWORD` (upload token) set for CI.
 
 ## Next Operational Tasks
 
-- **Blocked (PAUSE admins):** userid `LCHAIN` request mailed 2026-12-12; Proton has maintainer-only registration notices (not applicant credentials yet). Upload waits for PAUSE approval + password email, then set `PAUSE_USERNAME`/`PAUSE_PASSWORD` and run **Publish CPAN**.
-- Set repo secrets `PAUSE_USERNAME` + `PAUSE_PASSWORD`, then run **Publish CPAN** (or cut a GitHub release) so `LicenseChain::SDK` appears on MetaCPAN.
+- Confirm MetaCPAN `/pod/LicenseChain::SDK` shortcut once module index finishes propagating (release + file index already show `LicenseChain::SDK` 1.0.2 authorized).
 - Re-run conformance checks after Core API verify/JWKS contract updates.
 - Keep docs and examples synchronized with https://docs.licensechain.app/en/sdk.
 
 ## Ecosystem Notes
 
-- Intended CPAN dist name: `LicenseChain-SDK` (module `LicenseChain::SDK`).
+- CPAN dist name: `LicenseChain-SDK` (module `LicenseChain::SDK`); PAUSE author `LCHAIN`.
