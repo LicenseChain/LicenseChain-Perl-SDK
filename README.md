@@ -133,6 +133,13 @@ if ($result->{success}) {
 } else {
     warn "Failed to get licenses: " . $result->{error} . "\n";
 }
+
+# Bind this device. Products set to explicit activation require this before verify succeeds.
+my $activation = $client->get_licenses->activate('LICENSE-KEY-HERE', undef, 'Office laptop');
+print "Activation token: " . $activation->{activationToken} . "\n";
+
+# Release the device, for example before moving to a new machine
+$client->get_licenses->deactivate('LICENSE-KEY-HERE', $activation->{activationToken});
 ```
 
 ### Hardware ID Validation
