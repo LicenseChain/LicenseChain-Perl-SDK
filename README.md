@@ -20,7 +20,7 @@ Official Perl SDK for LicenseChain - Secure license management for Perl applicat
 
 ## 📦 Installation
 
-Published on CPAN / MetaCPAN as dist [`LicenseChain-SDK`](https://metacpan.org/dist/LicenseChain-SDK) (module [`LicenseChain::SDK`](https://metacpan.org/pod/LicenseChain%3A%3ASDK)) **1.0.2**. The GitHub Packages sidebar stays empty by design (not used).
+Published on CPAN / MetaCPAN as dist [`LicenseChain-SDK`](https://metacpan.org/dist/LicenseChain-SDK) (module [`LicenseChain::SDK`](https://metacpan.org/pod/LicenseChain%3A%3ASDK)) **1.0.3**. The GitHub Packages sidebar stays empty by design (not used).
 
 ### Method 1: CPAN (recommended)
 
