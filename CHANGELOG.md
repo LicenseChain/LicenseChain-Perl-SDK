@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.3] - 2027-01-01
+
 - Added `activate` and `deactivate` helpers for `POST /v1/licenses/activate` and `POST /v1/licenses/deactivate`.
+- Bumped module `$VERSION` to 1.0.3.
 
 ## [1.0.2] - 2026-10-10
 
