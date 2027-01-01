@@ -23,3 +23,7 @@ jobs:
           cpanm --quiet --notest --installdeps .
           perl Makefile.PL
           make test
+      - name: Run activation helper check
+        run: |
+          perl -Ilib t/activation_helpers.t | tee /tmp/activation-helpers.out
+          grep -q 'activation helpers: ok' /tmp/activation-helpers.out

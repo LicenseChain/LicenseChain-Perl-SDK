@@ -16,6 +16,8 @@ our @EXPORT_OK = qw(
     revoke
     validate
     verify_with_details
+    activate
+    deactivate
     list_user_licenses
     stats
 );
@@ -93,6 +95,29 @@ sub verify_with_details {
       : _default_hwuid();
     return $self->{client}->post( '/licenses/verify',
         { key => $license_key, hwuid => $resolved_hwuid } );
+}
+
+sub activate {
+    my ( $self, $license_key, $hwuid, $label ) = @_;
+    die "license_key cannot be empty" unless defined $license_key && $license_key =~ /\S/;
+
+    my $resolved_hwuid = ( defined($hwuid) && $hwuid =~ /\S/ )
+      ? $hwuid
+      : _default_hwuid();
+    my $data = { key => $license_key, hwuid => $resolved_hwuid };
+    $data->{label} = $label if defined $label && $label =~ /\S/;
+    return $self->{client}->post( '/licenses/activate', $data );
+}
+
+sub deactivate {
+    my ( $self, $license_key, $activation_token, $hwuid ) = @_;
+    die "license_key cannot be empty" unless defined $license_key && $license_key =~ /\S/;
+    die "activation_token cannot be empty"
+      unless defined $activation_token && $activation_token =~ /\S/;
+
+    my $data = { key => $license_key, activationToken => $activation_token };
+    $data->{hwuid} = $hwuid if defined $hwuid && $hwuid =~ /\S/;
+    return $self->{client}->post( '/licenses/deactivate', $data );
 }
 
 sub _default_hwuid {
